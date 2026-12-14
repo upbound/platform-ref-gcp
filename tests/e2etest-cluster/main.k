@@ -42,8 +42,12 @@ _items = [
                         }
                         gitops = {
                             git = {
-                                url = "https://github.com/upbound/platform-ref-gcp/"
-                                path = "/"
+                                # Plain Kubernetes objects only: syncing this repo's root would
+                                # apply Crossplane resources to a cluster without Crossplane, so the
+                                # Kustomization never becomes Ready (and the Flux release never
+                                # finishes installing with provider-helm's Helm v4 wait).
+                                url = "https://github.com/upbound/configuration-gitops-flux"
+                                path = "./tests/fixtures/flux-sync"
                                 interval = "5m0s"
                                 timeout = "60s"
                                 ref = {
