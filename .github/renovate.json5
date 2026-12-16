@@ -111,9 +111,14 @@
       rangeStrategy: 'replace',
     },
     {
+      // Example manifests only: their PRs wait for a tick in the Dependency
+      // Dashboard instead of opening by themselves, so they don't take the
+      // prConcurrentLimit slots that the upbound.yaml dependency updates need
+      // (in the canary, stale examples PRs held both slots).
       matchManagers: ['crossplane'],
       matchFileNames: ['examples/**'],
-      groupName: 'examples'
+      groupName: 'examples',
+      dependencyDashboardApproval: true,
     },
     {
       // poetry supersedes pep621 for a pyproject.toml without a pep621 lockfile
